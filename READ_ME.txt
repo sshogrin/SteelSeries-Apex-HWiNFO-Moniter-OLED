@@ -6,11 +6,6 @@ Displays a rotating 4-page hardware telemetry dashboard (**CPU**, **GPU**, **RAM
 
 ## What It Displays (Rotates Every 4 Seconds)
 
-1. **CPU:** Total CPU load (`%`) and live boost frequency (`GHz`)
-2. **GPU:** NVIDIA GPU utilization (`%`) and live core clock (`MHz`) via `nvidia-smi`
-3. **RAM:** Memory usage (`%`) and used / total capacity (`GB`)
-4. **TEMP:** Live **CPU** temperature (via HWiNFO64 Gadget reporting) and **GPU** temperature (`°C`)
-
 | CPU Page | GPU Page |
 | :---: | :---: |
 | ![CPU OLED](images/oled_cpu.png) | ![GPU OLED](images/oled_gpu.png) |
@@ -18,6 +13,11 @@ Displays a rotating 4-page hardware telemetry dashboard (**CPU**, **GPU**, **RAM
 | RAM Page | TEMP Page |
 | :---: | :---: |
 | ![RAM OLED](images/oled_ram.png) | ![TEMP OLED](images/oled_temp.png) |
+
+1. **CPU:** Total CPU load (`%`) and live boost frequency (`GHz`)
+2. **GPU:** NVIDIA GPU utilization (`%`) and live core clock (`MHz`) via `nvidia-smi`
+3. **RAM:** Memory usage (`%`) and used / total capacity (`GB`)
+4. **TEMP:** Live **CPU** temperature (via HWiNFO64 Gadget reporting) and **GPU** temperature (`°C`)
 
 ---
 
@@ -37,15 +37,15 @@ Displays a rotating 4-page hardware telemetry dashboard (**CPU**, **GPU**, **RAM
 ## Installation (1-Click Automatic)
 
 1. Download the latest release ZIP from GitHub and **extract the entire folder** (do not run the installer directly inside the ZIP preview).
-2. Double-click **`Install_ApexMonitor.bat`**.
-   - *No Administrator prompt is required.*
+2. Right-click **`Install_ApexMonitor.bat`** and select **Run as administrator**.
+   - *(Running as administrator allows Windows to create `C:\Scripts\ApexMonitor`. If run without administrator privileges, the installer automatically falls back to `%LOCALAPPDATA%\ApexMonitor`.)*
 3. The installer will automatically:
-   - Create `C:\Scripts\ApexMonitor` and copy `apex_monitor.ps1` there.
-   - Unblock the downloaded script so Windows PowerShell runs it cleanly.
-   - Register a silent background task (**`Apex HWiNFO Monitor`**) in Windows Task Scheduler that starts **25 seconds after Windows logon** (giving SteelSeries GG and HWiNFO64 time to initialize).
+   - Create `C:\Scripts\ApexMonitor` and copy `apex_hwinfo.ps1`, `Install_ApexMonitor.bat`, and `Uninstall_ApexMonitor.bat` there.
+   - Unblock the downloaded files so Windows PowerShell runs the script cleanly.
+   - Register a silent background task (**`Apex HWiNFO Monitor`**) in Windows Task Scheduler under your user session that starts **25 seconds after Windows logon** (giving SteelSeries GG and HWiNFO64 time to initialize).
    - Launch the monitor immediately in the background with no visible console window.
 
-*(Note: Once installed, you can safely delete the extracted download folder—the monitor runs from `C:\Scripts\ApexMonitor`.)*
+*(Note: Once installed, you can safely delete the extracted download folder—both the script and the uninstaller remain inside `C:\Scripts\ApexMonitor`.)*
 
 ---
 
@@ -58,13 +58,12 @@ Displays a rotating 4-page hardware telemetry dashboard (**CPU**, **GPU**, **RAM
 
 ## Uninstallation
 
-1. Double-click **`Uninstall_ApexMonitor.bat`** (included in the release folder).
-   - *No Administrator prompt is required.*
+1. Open `C:\Scripts\ApexMonitor` (or your extracted release folder), right-click **`Uninstall_ApexMonitor.bat`**, and select **Run as administrator**.
 2. The uninstaller will:
    - Stop the silent background PowerShell process.
    - Remove the **`Apex HWiNFO Monitor`** task from Windows Task Scheduler.
    - Unregister the **HWiNFO64 OLED Monitor** card from SteelSeries GG.
-   - Delete `C:\Scripts\ApexMonitor`.
+   - Delete the `ApexMonitor` install folder.
 
 ---
 
